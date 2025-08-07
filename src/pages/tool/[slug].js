@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import SearchIcon from "@mui/icons-material/Search";
-import { ScanLoader } from "@/components/loaders/scanLoader";
+import ScanLoader from '@/components/loaders/ScanLoader'
 import DownloadButton from "@/components/buttons/DownloadButton";
 import BlurText from "@/components/texts/BlurText";
 import { DrawCircleText } from "@/components/texts/DrawCircleText";
