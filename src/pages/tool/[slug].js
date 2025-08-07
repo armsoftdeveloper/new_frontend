@@ -8,7 +8,7 @@ import BlurText from "@/components/texts/BlurText";
 import { DrawCircleText } from "@/components/texts/DrawCircleText";
 import Pricing from "@/components/pricing/Pricing";
 
-const MAX_GUEST_ATTEMPTS = 300;
+const MAX_GUEST_ATTEMPTS = 100;
 const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 
 const isValidUrlOrIp = (input) => {
