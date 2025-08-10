@@ -2,11 +2,11 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import SearchIcon from "@mui/icons-material/Search";
-import ScanLoader from '@/components/loaders/ScanLoader'
-import DownloadButton from "@/components/buttons/DownloadButton";
-import BlurText from "@/components/texts/BlurText";
-import { DrawCircleText } from "@/components/texts/DrawCircleText";
-import Pricing from "@/components/pricing/Pricing";
+import BlurText from "@/components/texts/BlurText";  // если это default export
+import { ScanLoader } from "@/components/loaders/ScanLoader";
+import DownloadButton from "@/components/buttons/DownloadButton";  // если это default export
+import { DrawCircleText } from "@/components/texts/DrawCircleText";  // если это named export
+import Pricing from "@/components/pricing/Pricing";  // если это default export
 
 const MAX_GUEST_ATTEMPTS = 100;
 const apiUrl = process.env.NEXT_PUBLIC_API_URL;
@@ -39,7 +39,7 @@ export default function ToolPage() {
     setLoadingTool(true);
     setToolError(null);
 
-    fetch(`${apiUrl}/api/tool/${slug}/`)
+    fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/tool/${slug}/`)
       .then(res => res.ok ? res.json() : res.text().then(text => { throw new Error(text); }))
       .then(data => isMounted && setToolData(data))
       .catch(err => isMounted && setToolError(err.message))
@@ -103,7 +103,7 @@ export default function ToolPage() {
       : { command: command.trim() };
 
     try {
-      const response = await fetch(`${apiUrl}/api/scan/${slug}/`, {
+      const response = await fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/scan/${slug}/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

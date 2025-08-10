@@ -15,7 +15,7 @@ const ContactForm = () => {
     setSent(false);
 
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/contact/", {
+      const res = await fetch("http://ec2-54-92-150-94.compute-1.amazonaws.com/api/contact/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

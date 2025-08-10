@@ -45,7 +45,7 @@ const Carousel = () => {
 
   useEffect(() => {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-    fetch(`${apiUrl}/api/navigation/`)
+    fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/navigation/`)
       .then((res) => res.json())
       .then((data) => {
         const allTools = data.flatMap((category) =>
@@ -73,7 +73,7 @@ const Carousel = () => {
         <div className="mx-auto max-w-7xl px-4 md:px-8">
           <div className="mb-12 flex flex-col items-center justify-between gap-6 md:flex-row md:items-end">
             <div className="space-y-3">
-              <SectionHeading>Top Tools</SectionHeading>
+              <SectionHeading>Top useful tools</SectionHeading>
               <SectionSubheading>
                 Click a tool to explore its capabilities
               </SectionSubheading>

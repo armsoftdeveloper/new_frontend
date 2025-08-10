@@ -6,7 +6,7 @@ export const Stats = () => {
   const [stats, setStats] = useState([]);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/statistics/")
+    fetch("http://ec2-54-92-150-94.compute-1.amazonaws.com/api/statistics/")
       .then((res) => res.json())
       .then((data) => setStats(data))
       .catch((err) => console.error("Failed to fetch statistics", err));

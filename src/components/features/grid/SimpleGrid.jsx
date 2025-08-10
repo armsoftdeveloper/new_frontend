@@ -29,7 +29,7 @@ export const SimpleGrid = () => {
     const fetchFeatures = async () => {
       try {
         const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-        const res = await fetch(`${apiUrl}/api/features/`);
+        const res = await fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/features/`);
         const data = await res.json();
         setFeatures(data);
       } catch (err) {

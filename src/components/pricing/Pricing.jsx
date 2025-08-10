@@ -16,7 +16,7 @@ const Pricing = () => {
     const fetchPlans = async () => {
       try {
         const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-        const response = await fetch(`${apiUrl}/api/users/plans/`);
+        const response = await fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/users/plans/`);
         const data = await response.json();
         setPlans(data);
       } catch (error) {

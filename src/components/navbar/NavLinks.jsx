@@ -9,18 +9,21 @@ export const NavLinks = () => {
 
   return (
     <>
-      <ul className="flex gap-3 text-zinc-400 md:gap-9">
+      <ul className="flex gap-3 text-zinc-400 md:gap-5">
+        <li>
+          <NavLink href="/threatmap">Threat Map</NavLink>
+        </li>
         <li>
           <FlyoutLinkBlock />
+        </li>
+         <li>
+          <NavLink href="/custom-scan">Multiply Scan</NavLink>
         </li>
         <li>
           <NavLink href="/pricing">Pricing</NavLink>
         </li>
         <li>
           <NavLink href="/recent">Recent</NavLink>
-        </li>
-         <li>
-          <NavLink href="/threatmap">Threat Map</NavLink>
         </li>
         <li>
           <button

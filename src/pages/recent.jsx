@@ -10,7 +10,7 @@ const RecentPage = () => {
     const fetchTools = async () => {
       try {
         const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-        const res = await fetch(`${apiUrl}/api/navigation/`);
+        const res = await fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/navigation/`);
         const data = await res.json();
         setCategories(data);
       } catch (err) {

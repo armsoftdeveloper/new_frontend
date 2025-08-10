@@ -7,9 +7,8 @@ import { GlowingChip } from "../utils/GlowingChip";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 
-// API-запрос
 const fetchLandingContent = async () => {
-  const res = await fetch("http://127.0.0.1:8000/api/landing/");
+  const res = await fetch("http://ec2-54-92-150-94.compute-1.amazonaws.com/api/landing/");
   if (!res.ok) throw new Error("Failed to fetch landing content");
   return res.json();
 };
@@ -39,7 +38,6 @@ export const Content = ({ setOpen, setDrawerContent }) => {
 
   return (
     <div className="relative w-full h-full overflow-hidden">
-      {/* === Background Video === */}
       {landingData.background_video_url && (
         <video
           className="absolute top-0 left-0 w-full h-full object-cover z-0"
@@ -51,10 +49,6 @@ export const Content = ({ setOpen, setDrawerContent }) => {
         />
       )}
 
-      {/* === Overlay Background === */}
-      {/* <div className="absolute inset-0 bg-black/60 z-10" /> */}
-
-      {/* === Foreground Content === */}
       <MaxWidthWrapper className="relative z-20 flex flex-col items-center justify-center pb-12 pt-24 md:pb-36 md:pt-36">
         <motion.div
           initial={{ y: 25, opacity: 0 }}
@@ -79,7 +73,7 @@ export const Content = ({ setOpen, setDrawerContent }) => {
           transition={{ duration: 1.25, delay: 0.5, ease: "easeInOut" }}
           className="mb-9 max-w-2xl text-center text-base text-zinc-300 sm:text-lg md:text-xl"
         >
-          {landingData.descriptions?.[0] ?? ""}
+          {landingData.description}
         </motion.p>
 
         <motion.div

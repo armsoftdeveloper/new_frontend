@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BubbleButton } from "../buttons/BubbleButton";
 import { SplashButton } from "../buttons/SplashButton";
 import { SiGithub, SiX } from "react-icons/si";
+import { FaGoogle, FaMicrosoft } from "react-icons/fa";
 import { FiArrowLeft } from "react-icons/fi";
 import { useRouter } from "next/router";
 import { motion } from "framer-motion";
@@ -35,7 +36,10 @@ export const SignIn = () => {
         <Or />
         <UsernameForm setShowForgotModal={setShowForgotModal} />
         <Terms />
-        <SpringModalDrawer isOpen={showForgotModal} setIsOpen={setShowForgotModal} />
+        <SpringModalDrawer
+          isOpen={showForgotModal}
+          setIsOpen={setShowForgotModal}
+        />
       </motion.div>
 
       <CornerGrid />
@@ -58,34 +62,92 @@ const Heading = () => (
   </div>
 );
 
-const SocialOptions = () => (
-  <div>
-    <div className="mb-3 flex gap-3">
-      <BubbleButton className="flex w-full justify-center py-3">
-        <SiX />
+const SocialOptions = () => {
+  const start = (provider) => {
+    const clientUrl = process.env.NEXT_PUBLIC_CLIENT_URL || "http://localhost:3000";
+    const redirectMap = {
+      google: `${clientUrl}/oauth/google/callback`,
+      github: `${clientUrl}/oauth/github/callback`,
+      microsoft: `${clientUrl}/oauth/microsoft/callback`,
+    };
+    const redirect = redirectMap[provider];
+
+    const state = Math.random().toString(36).slice(2);
+    sessionStorage.setItem("oauth_state", state);
+
+    const env = {
+      google: process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID,
+      github: process.env.NEXT_PUBLIC_GITHUB_CLIENT_ID,
+      microsoft: process.env.NEXT_PUBLIC_MICROSOFT_CLIENT_ID,
+    };
+    const cid = env[provider];
+    if (!cid) {
+      console.error(`Missing client id for ${provider}`);
+      return;
+    }
+
+    let url = "";
+    if (provider === "google") {
+      const p = new URLSearchParams({
+        client_id: cid,
+        redirect_uri: redirect,
+        response_type: "code",
+        scope: "openid email profile",
+        access_type: "offline",
+        prompt: "consent",
+        include_granted_scopes: "true",
+        state,
+      });
+      url = `https://accounts.google.com/o/oauth2/v2/auth?${p.toString()}`;
+    } else if (provider === "github") {
+      const p = new URLSearchParams({
+        client_id: cid,
+        redirect_uri: redirect,
+        scope: "read:user user:email",
+        state,
+      });
+      url = `https://github.com/login/oauth/authorize?${p.toString()}`;
+    } else if (provider === "microsoft") {
+      const p = new URLSearchParams({
+        client_id: cid,
+        response_type: "code",
+        redirect_uri: redirect,
+        response_mode: "query",
+        scope: "openid profile email User.Read",
+        state,
+      });
+      url = `https://login.microsoftonline.com/common/oauth2/v2.0/authorize?${p.toString()}`;
+    }
+
+    window.location.assign(url);
+  };
+
+  return (
+    <div>
+      <div className="mb-3 flex gap-3">
+        <BubbleButton className="flex w-full justify-center py-3">
+          <SiX />
+        </BubbleButton>
+
+        <BubbleButton className="flex w-full justify-center py-3" onClick={() => start("github")}>
+          <SiGithub className="mr-2" />
+          GitHub
+        </BubbleButton>
+      </div>
+
+      <BubbleButton className="flex w-full justify-center py-3" onClick={() => start("google")}>
+        <FaGoogle className="mr-2" />
+        Google
       </BubbleButton>
 
-      <BubbleButton
-        className="flex w-full justify-center py-3"
-        onClick={() => {
-          const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-          const clientUrl = process.env.NEXT_PUBLIC_CLIENT_URL;
-          window.location.href = `${apiUrl}/accounts/github/login/?next=${clientUrl}/me`;
-        }}
-      >
-        <SiGithub className="mr-2" />
-        GitHub
+      <BubbleButton className="flex w-full justify-center py-3 mt-3" onClick={() => start("microsoft")}>
+        <FaMicrosoft className="mr-2" />
+        Microsoft
       </BubbleButton>
     </div>
+  );
+};
 
-    <BubbleButton
-      className="flex w-full justify-center py-3"
-      disabled
-    >
-      Sign in with Google
-    </BubbleButton>
-  </div>
-);
 
 const Or = () => (
   <div className="my-6 flex items-center gap-3">
@@ -103,28 +165,28 @@ const UsernameForm = ({ setShowForgotModal }) => {
 
   const handleSignIn = async (e) => {
     e.preventDefault();
-  setErrorMsg("");
+    setErrorMsg("");
 
-  try {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-    const res = await fetch(`${apiUrl}/api/users/token/`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
-    });
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+      const res = await fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/users/token/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
 
-    const data = await res.json();
+      const data = await res.json();
 
-    if (res.ok) {
-      localStorage.setItem("access", data.access);
-      localStorage.setItem("refresh", data.refresh);
-      router.push("/me");
-    } else {
-      setErrorMsg(data.detail || "Invalid credentials");
+      if (res.ok) {
+        localStorage.setItem("access", data.access);
+        localStorage.setItem("refresh", data.refresh);
+        router.push("/me");
+      } else {
+        setErrorMsg(data.detail || "Invalid credentials");
+      }
+    } catch (error) {
+      setErrorMsg("Something went wrong. Please try again.");
     }
-  } catch (error) {
-    setErrorMsg("Something went wrong. Please try again.");
-  }
   };
 
   return (

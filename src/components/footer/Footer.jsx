@@ -30,7 +30,7 @@ export const Footer = () => {
     }
 
     try {
-      const res = await fetch(`http://127.0.0.1:8000${endpoint}`);
+      const res = await fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/${endpoint}`);
       const data = await res.json();
       setModalContent({
         title: data.title || "Policy",
@@ -43,7 +43,7 @@ export const Footer = () => {
   };
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/site-settings/")
+    fetch("http://ec2-54-92-150-94.compute-1.amazonaws.com/api/site-settings/")
       .then((res) => res.json())
       .then((data) => setSiteSettings(data))
       .catch((err) => console.error("Settings fetch error:", err));

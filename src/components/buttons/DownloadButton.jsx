@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const DownloadButton = () => {
   return (
-    <div className="flex items-start justify-start bg-neutral-900 p-4">
+    <div className="flex items-start justify-start p-4">
       <EncryptButton />
     </div>
   );

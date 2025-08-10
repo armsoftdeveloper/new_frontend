@@ -24,6 +24,7 @@ import {
   Legend,
   ArcElement,
 } from "chart.js";
+import Link from "next/link";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement);
 
@@ -106,7 +107,7 @@ const MePage = () => {
     const refreshToken = localStorage.getItem("refresh");
     if (!refreshToken) return logout();
 
-    const res = await fetch(`${apiUrl}/api/users/token/refresh/`, {
+    const res = await fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/users/token/refresh/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ refresh: refreshToken }),
@@ -137,9 +138,9 @@ const MePage = () => {
       return res.ok ? await res.json() : null;
     };
 
-    const user = await fetchWithAuth(`${apiUrl}/api/users/me/`);
-    const sub = await fetchWithAuth(`${apiUrl}/api/users/subscription/`);
-    const scans = await fetchWithAuth(`${apiUrl}/api/users/scans/`);
+    const user = await fetchWithAuth(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/users/me/`);
+    const sub = await fetchWithAuth(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/users/subscription/`);
+    const scans = await fetchWithAuth(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/users/scans/`);
 
     setUserData(user);
     setSubscription(sub);
@@ -169,7 +170,7 @@ const MePage = () => {
 
   const handlePlanChange = async (plan) => {
     const accessToken = localStorage.getItem("access");
-    const res = await fetch(`${apiUrl}/api/change-plan/`, {
+    const res = await fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/change-plan/`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -274,7 +275,7 @@ const MePage = () => {
       <button
         onClick={async () => {
           const token = localStorage.getItem("access");
-          const res = await fetch(`${apiUrl}/api/users/me/`, {
+          const res = await fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/users/me/`, {
             method: "PUT",
             headers: {
               "Content-Type": "application/json",
@@ -313,7 +314,7 @@ const MePage = () => {
             className="px-4 py-2 bg-indigo-500 text-white rounded text-sm"
             onClick={async () => {
               const token = localStorage.getItem("access");
-              const res = await fetch(`${apiUrl}/api/users/change-password/`, {
+              const res = await fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/users/change-password/`, {
                 method: "POST",
                 headers: {
                   "Content-Type": "application/json",
@@ -356,41 +357,41 @@ const MePage = () => {
               </div>
             )}
 
-{selected === "Scan History" && (
-  <div>
-    <h2 className="text-xl mb-4">🧪 Scan History</h2>
-    <ul className="space-y-4">
-      {scanHistory.map((scan) => (
-        <li key={scan.id} className="p-4 border rounded bg-white dark:bg-zinc-800 text-sm">
-          <div className="flex justify-between items-center mb-2">
+          {selected === "Scan History" && (
             <div>
-              <p className="font-medium">{scan.scanner}</p>
-              <p className="text-xs text-zinc-500">
-                {new Date(scan.created_at).toLocaleString()}
-              </p>
+              <h2 className="text-xl mb-4">🧪 Scan History</h2>
+              <ul className="space-y-4">
+                {scanHistory.map((scan) => (
+                  <li key={scan.id} className="p-4 border rounded bg-white dark:bg-zinc-800 text-sm">
+                    <div className="flex justify-between items-center mb-2">
+                      <div>
+                        <p className="font-medium">{scan.scanner}</p>
+                        <p className="text-xs text-zinc-500">
+                          {new Date(scan.created_at).toLocaleString()}
+                        </p>
+                      </div>
+                      <button
+                        className="text-blue-500 text-xs"
+                        onClick={() => {
+                          const blob = new Blob([scan.output], { type: "text/plain" });
+                          const url = URL.createObjectURL(blob);
+                          const link = document.createElement("a");
+                          link.href = url;
+                          link.download = `scan-${scan.id}.txt`;
+                          link.click();
+                        }}
+                      >
+                        Download
+                      </button>
+                    </div>
+                    <pre className="whitespace-pre-wrap text-xs bg-zinc-900 text-white p-2 rounded max-h-64 overflow-auto">
+                      {scan.output}
+                    </pre>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <button
-              className="text-blue-500 text-xs"
-              onClick={() => {
-                const blob = new Blob([scan.output], { type: "text/plain" });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement("a");
-                link.href = url;
-                link.download = `scan-${scan.id}.txt`;
-                link.click();
-              }}
-            >
-              Download
-            </button>
-          </div>
-          <pre className="whitespace-pre-wrap text-xs bg-zinc-900 text-white p-2 rounded max-h-64 overflow-auto">
-            {scan.output}
-          </pre>
-        </li>
-      ))}
-    </ul>
-  </div>
-)}
+          )}
 
           </div>
         )}
@@ -427,34 +428,13 @@ const Sidebar = ({ open, setOpen, selected, setSelected, userData, logout, toggl
       </div>
     </div>
 
-<div className="space-y-1">
-  <Option Icon={FiHome} title="Dashboard" selected={selected} setSelected={setSelected} open={open} />
-  <Option Icon={FiMonitor} title="Scan History" selected={selected} setSelected={setSelected} open={open} />
-  <Option Icon={FiDollarSign} title="Subscription" selected={selected} setSelected={setSelected} open={open} />
-  <Option Icon={FiLogOut} title="Logout" selected={selected} setSelected={setSelected} open={open} onClick={logout} />
-
-  {/* 🔗 Кнопка перехода на localhost:3000 */}
-  <a
-    href="http://localhost:3000"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="flex items-center gap-2 text-sm text-indigo-600 dark:text-indigo-400 hover:underline px-2 mt-2"
-  >
-    <FiMonitor />
-    {open && <span>Open Web App</span>}
-  </a>
-</div>
-
-
-    {/* <div className="mt-4 flex items-center justify-center">
-      <button
-        onClick={toggleTheme}
-        className="text-lg text-indigo-600 dark:text-yellow-300 hover:opacity-75"
-      >
-        {darkMode ? <FiSun /> : <FiMoon />}
-      </button>
-    </div> */}
-
+    <div className="space-y-1">
+      <Option Icon={FiHome} title="Dashboard" selected={selected} setSelected={setSelected} open={open} />
+      <Option Icon={FiMonitor} title="Scan History" selected={selected} setSelected={setSelected} open={open} />
+      <Option Icon={FiDollarSign} title="Subscription" selected={selected} setSelected={setSelected} open={open} />
+      {/* <Link href="/" target="_blank"><Option Icon={FiMonitor} title="Open Web App" selected={selected} setSelected={setSelected} open={open} onClick={logout} /></Link> */}
+      <Option Icon={FiLogOut} title="Logout" selected={selected} setSelected={setSelected} open={open} onClick={logout} />
+    </div>
     <motion.button
       layout
       onClick={() => setOpen((prev) => !prev)}

@@ -11,7 +11,7 @@ const ScanHistory = () => {
 
   const fetchScans = async () => {
     if (!accessToken) return;
-    const res = await fetch(`${apiUrl}/api/users/scans/`, {
+    const res = await fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/users/scans/`, {
       headers: { Authorization: `Bearer ${accessToken}` },
     });
     if (res.ok) {
@@ -25,7 +25,7 @@ const ScanHistory = () => {
   }, []);
 
   const downloadScan = async (scanId) => {
-    const res = await fetch(`${apiUrl}/api/users/scans/${scanId}/download/`, {
+    const res = await fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/users/scans/${scanId}/download/`, {
       headers: { Authorization: `Bearer ${accessToken}` },
     });
 

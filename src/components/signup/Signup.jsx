@@ -102,7 +102,7 @@ const UsernameForm = () => {
       setSubmitting(true);
       const apiUrl = process.env.NEXT_PUBLIC_API_URL;
     
-      const res = await fetch(`${apiUrl}/api/users/register/`, {
+      const res = await fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/users/register/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

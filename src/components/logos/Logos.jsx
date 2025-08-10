@@ -24,7 +24,7 @@ const TranslateWrapper = () => {
   useEffect(() => {
     const fetchLogos = async () => {
       try {
-        const res = await fetch("http://127.0.0.1:8000/api/landing-slider/");
+        const res = await fetch("http://ec2-54-92-150-94.compute-1.amazonaws.com/api/landing-slider/");
         const data = await res.json();
         const published = data.filter((item) => item.is_published);
         setLogos(published);

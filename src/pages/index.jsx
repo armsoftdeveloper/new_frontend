@@ -11,8 +11,9 @@ import Pricing from "@/components/pricing/Pricing";
 import { Barlow } from "next/font/google";
 import { useEffect, useState } from "react";
 import { DragCloseDrawer } from "@/components/modals/DragCloseDrawer";
-import BarLoaderBlock from "@/components/loaders/BarLoaderBlock"; // путь к твоему лоадеру
+import BarLoaderBlock from "@/components/loaders/BarLoaderBlock";
 import { motion, AnimatePresence } from "framer-motion";
+import TeamServices from "./team-service/team-service";
 
 const barlowFont = Barlow({
   subsets: ["latin"],
@@ -36,7 +37,7 @@ export default function Home() {
   return (
     <main className={barlowFont.className}>
       <AnimatePresence mode="wait">
-             <motion.div
+        <motion.div
             key="content"
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -50,6 +51,7 @@ export default function Home() {
             <Carousel />
             <Customers />
             <Stats />
+            <TeamServices/>
             <Pricing />
             <CTA />
             <Footer />

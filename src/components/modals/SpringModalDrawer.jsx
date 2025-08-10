@@ -13,7 +13,7 @@ const SpringModalDrawer = ({ isOpen, setIsOpen }) => {
     setStatusMsg("");
 
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/users/password-reset/", {
+      const res = await fetch("http://ec2-54-92-150-94.compute-1.amazonaws.com/api/users/password-reset/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),

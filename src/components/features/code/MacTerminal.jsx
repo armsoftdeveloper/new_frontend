@@ -34,7 +34,7 @@ export const MacTerminal = () => {
     try {
       const apiUrl = process.env.NEXT_PUBLIC_API_URL;
       const payload = { target };
-      const response = await fetch(`${apiUrl}/api/scan/ping/`, {
+      const response = await fetch(`http://ec2-54-92-150-94.compute-1.amazonaws.com/api/scan/ping/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
